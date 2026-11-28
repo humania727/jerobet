@@ -1,5 +1,5 @@
 // Service worker mínimo: guarda la app para abrirla rápido; los datos siempre se piden en vivo.
-const CACHE = "jerobet-v2";
+const CACHE = "jerobet-v3";
 const SHELL = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png"];
 self.addEventListener("install", (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL))); self.skipWaiting(); });
 self.addEventListener("activate", (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k))))); self.clients.claim(); });
