@@ -18,13 +18,13 @@
 <style>
 :root{color-scheme:dark;
 --bg:#0c0c10;--top:rgba(12,12,16,.9);--card:#18181d;--card2:#212128;--line:#2b2b33;--ink:#f4f4f7;--mut:#a1a1ad;--soft:#d5d5dc;
---acc:#6f5ce6;--acc2:#a99cff;--accbg:#2a2550;--ok:#2fbf5b;--warn:#e0a63a;--bad:#ef5a51;
---game:#1c1a2b;--gameline:#2f2a4d;--hero:#1a1a22;--pick:#1d1a33;--pickline:#3d3670;--why:#131317;--bar:#33333c;--sheet:#17171b;
+--acc:#e11d2e;--acc2:#ff5a66;--accbg:#3a1418;--ok:#2fbf5b;--warn:#e0a63a;--bad:#ef5a51;
+--game:#1d1718;--gameline:#3b2326;--hero:#1a1a1d;--pick:#231719;--pickline:#5a2a2f;--why:#131317;--bar:#33333c;--sheet:#17171b;
 --skel1:#18181c;--skel2:#24242a;--vbg:#173b24;--vfg:#7ee29b;--nbg:#3a2f17;--nfg:#f0c46a;--shadow:0 1px 0 rgba(255,255,255,.03)}
 :root[data-theme=light]{color-scheme:light;
 --bg:#f3f3f7;--top:rgba(243,243,247,.92);--card:#ffffff;--card2:#f4f4f8;--line:#e2e2ea;--ink:#16161c;--mut:#6a6a78;--soft:#3d3d48;
---acc:#5a46d8;--acc2:#5a46d8;--accbg:#ebe8ff;--ok:#1f9d48;--warn:#b7791f;--bad:#d8443b;
---game:#f6f4ff;--gameline:#dcd6fb;--hero:#ffffff;--pick:#f6f4ff;--pickline:#cfc7fa;--why:#fafafc;--bar:#e1e1e8;--sheet:#ffffff;
+--acc:#d0192a;--acc2:#c3121f;--accbg:#fde6e8;--ok:#1f9d48;--warn:#b7791f;--bad:#d8443b;
+--game:#fff6f6;--gameline:#f3d0d3;--hero:#ffffff;--pick:#fff5f5;--pickline:#f0c2c6;--why:#fafafc;--bar:#e1e1e8;--sheet:#ffffff;
 --skel1:#ececf1;--skel2:#f7f7fa;--vbg:#dff5e6;--vfg:#17733a;--nbg:#fbefd6;--nfg:#8a5a12;--shadow:0 1px 3px rgba(20,20,40,.06)}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;-webkit-tap-highlight-color:transparent;transition:background .2s}
@@ -47,7 +47,7 @@ h2{font-size:30px;margin:22px 0 14px;font-weight:800;letter-spacing:-.5px}
 .chip{flex:none;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:15px;color:var(--ink)}
 .chip small{color:var(--mut);margin-left:6px;font-weight:600}
 .chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
-.chip[aria-pressed=true] small{color:#ddd8ff}
+.chip[aria-pressed=true] small{color:#ffd6d9}
 .search{width:100%;margin-top:12px;min-height:50px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:16px;padding:0 16px}
 .search:focus{outline:none;border-color:var(--acc)}
 .sport{font-size:22px;font-weight:800;margin:26px 0 10px;display:flex;justify-content:space-between;align-items:center}
@@ -435,7 +435,7 @@ function teamColor(t) {
   const ok = (c) => /^[0-9a-f]{6}$/i.test(c || "");
   const cands = [t.color, t.alt].filter(ok);
   const good = cands.find((c) => { const l = lum(c); return l > 0.03 && l < 0.8; });
-  return "#" + (good || cands[0] || "6f5ce6");
+  return "#" + (good || cands[0] || "e11d2e");
 }
 const ini = (t) => esc(t.abbr || t.short.slice(0, 3).toUpperCase());
 const logoImg = (t) => (t.logo ? `<img src="${esc(t.logo)}" alt="" loading="lazy" onerror="this.remove()">` : "");
